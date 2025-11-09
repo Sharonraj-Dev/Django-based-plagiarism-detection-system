@@ -1,0 +1,25 @@
+{% extends 'detector/base.html' %}
+{% block content %}
+<div class="container">
+  <h3>Comparison Result</h3>
+
+  {% if similarity is not None %}
+    <p><strong>Similarity score:</strong> {{ similarity }}%</p>
+
+    {% if similarity >= 70 %}
+      <p style="color:crimson;">High similarity — review for potential plagiarism.</p>
+    {% elif similarity >= 40 %}
+      <p style="color:orange;">Moderate similarity — check manually.</p>
+    {% else %}
+      <p style="color:green;">Low similarity.</p>
+    {% endif %}
+  {% else %}
+    <p>No comparison was performed.</p>
+  {% endif %}
+
+  <div style="margin-top:12px;">
+    <a href="{% url 'upload' %}" class="btn">Upload More</a>
+    <a href="{% url 'history' %}" class="btn">View History</a>
+  </div>
+</div>
+{% endblock %}

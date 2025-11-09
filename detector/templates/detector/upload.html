@@ -1,0 +1,46 @@
+{% extends 'detector/base.html' %}
+{% block content %}
+<div class="container">
+  <h3>Upload document to compare</h3>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="form-row">
+      {{ form.file.label_tag }}
+      {{ form.file }}
+    </div>
+
+    <div style="margin-top:10px;">
+      <button type="submit" class="btn">Upload & Compare</button>
+      <a href="{% url 'history' %}" class="btn">View History</a>
+    </div>
+  </form>
+
+  {% if files %}
+  <hr>
+  <h4>Recent uploads</h4>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Filename</th>
+        <th>Uploaded at</th>
+        <th>Result (%)</th>
+        <th>Download</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for f in files|dictsortreversed:"uploaded_at" %}
+      <tr>
+        <td>{{ f.file.name|slice:"8:"|default:f.file.name }}</td>
+        <td>{{ f.uploaded_at|date:"Y-m-d H:i:s" }}</td>
+        <td>{% if f.result %}{{ f.result }}{% else %}-{% endif %}</td>
+        <td>
+          <a href="{{ f.file.url }}" download>Download</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

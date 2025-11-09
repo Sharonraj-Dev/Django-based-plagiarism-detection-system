@@ -1,0 +1,44 @@
+{% extends 'detector/base.html' %}
+{% block content %}
+<div class="container">
+  <h3>Upload History</h3>
+
+  {% if files %}
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Filename</th>
+        <th>Uploaded at</th>
+        <th>Similarity (%)</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for f in files %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ f.file.name|slice:"8:"|default:f.file.name }}</td>
+        <td>{{ f.uploaded_at|date:"Y-m-d H:i:s" }}</td>
+        <td>{% if f.result %}{{ f.result }}{% else %}-{% endif %}</td>
+        <td>
+          <a href="{{ f.file.url }}" download>Download</a>
+          |
+          <form action="{% url 'delete_file' f.id %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" onclick="return confirm('Delete this file?');">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No uploads yet.</p>
+  {% endif %}
+
+  <div style="margin-top:10px;">
+    <a href="{% url 'upload' %}" class="btn">Upload</a>
+  </div>
+</div>
+{% endblock %}
